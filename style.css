@@ -557,3 +557,30 @@ table.data .num {
     text-align: right;
     white-space: nowrap;
 }
+table.data th button {
+    font: inherit;
+    letter-spacing: inherit;
+    color: inherit;
+    background: none;
+    border: 0;
+    padding: 0;
+    cursor: pointer;
+}
+table.data th button:hover {
+    color: var(--accent);
+}
+table.data th button:after {
+    content: '\2195';
+    margin-left: 8px;
+    opacity: .35;
+}
+table.data th[aria-sort="ascending"] button:after {
+    content: '\2191';
+    opacity: 1;
+    color: var(--accent);
+}
+table.data th[aria-sort="descending"] button:after {
+    content: '\2193';
+    opacity: 1;
+    color: var(--accent);
+}
