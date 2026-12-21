@@ -508,3 +508,14 @@ footer a:hover {
         display: none;
     }
 }
+
+/* POE2 unique tag */
+.unique {
+    display: inline-block;
+    padding: 0 8px;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--gold);
+    border: 1px solid var(--gold);
+    border-radius: 6px;
+}
