@@ -1,5 +1,5 @@
 /* Arrival: main site styles.
-   The games page has its own stylesheet (games.css) and is not affected by this file. */
+   The games page loads this too, then games.css for its own colours and tables. */
 
 @font-face {
     font-family: "worksans";
@@ -123,8 +123,21 @@ li strong {
 }
 /* A paragraph that is only a bold line reads as a subheading */
 main p:has(> strong:only-child) {
-    margin-top: 36px;
-    margin-bottom: 10px;
+    margin-top: 28px;
+    margin-bottom: 8px;
+}
+/* Pages put a <br> between sections: drop it and use a fixed gap instead,
+   so the gap doesn't stack with the margins */
+main .container > br {
+    display: none;
+}
+main .container > br + p,
+main .container > br + div {
+    margin-top: 28px;
+}
+/* A list written inside a <p> leaves an empty paragraph behind it */
+main p:empty {
+    display: none;
 }
 a {
     color: var(--accent);
