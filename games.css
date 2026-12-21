@@ -2,12 +2,6 @@
    but swaps the purple palette for the games page's own colours, and holds
    the games table styles. */
 
-@font-face {
-    font-family: "d2r";
-    src: url("fonts/exocet-heavy.ttf") format("truetype");
-    font-weight: 400;
-    font-style: normal;
-}
 
 /* Games colours in place of the main site's purples */
 body.games {
@@ -36,231 +30,183 @@ body.games main > .container {
     max-width: none;
 }
 
-/* Games */
+/* Games tables: same look as the rest of the site, in the games colours */
 .games_container {
     display: flex;
     flex-direction: column;
     width: 100%;
-    margin-bottom:40px;
+    margin-bottom: 40px;
+    background-color: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    overflow: hidden;
 }
 .games_container .row {
     display: flex;
-    padding: 0 0;
-    align-items:center;
-    align-items: stretch;
+    border-top: 1px solid var(--line);
 }
-.games_container .header {
-    font-variation-settings: "wght" 600;
+.games_container .row:first-child {
+    border-top: 0;
 }
-.games_container .header .cell {
-    padding:20px 8px;
-    justify-content: center;
+.games_container .row:nth-of-type(odd):not(.header) {
+    background-color: rgba(255, 255, 255, .02);
 }
-.games_container .row:nth-of-type(even) .cell {
-    background-color:#252523;
+.games_container .row.header {
+    background-color: var(--surface-2);
+    font-family: var(--mono);
+    font-size: 12px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--muted);
+}
+.games_container .row.header .game {
+    color: var(--heading);
 }
 .games_container .cell {
     flex: 1;
-    font-size:16px;
-    line-height:1.4;
-    min-height:36px;
-    padding: 8px 8px;
-    align-items:center;
     display: flex;
-    border:1px solid #a19d84;
-    border-width:1px 0 0 1px;
+    align-items: center;
+    min-height: 48px;
+    padding: 8px 16px;
+    font-size: 16px;
+    line-height: 1.4;
 }
-.games_container .row:last-of-type .cell {
-    border-bottom:1px solid #a19d84;
-}
-.games_container .row .cell:last-of-type {
-    border-right:1px solid #a19d84;
+.games_container .row.header .cell {
+    font-size: 12px;
+    padding-top: 14px;
+    padding-bottom: 14px;
 }
 .games_container .note {
-    width:300px;
-    max-width:300px;
+    flex: 0 0 300px;
+    max-width: 300px;
+    color: var(--muted);
+    font-size: 15px;
+}
+.games_container .hours,
+.games_container .played,
+.games_container .achievements {
+    font-family: var(--mono);
+    font-size: 14px;
+    color: var(--muted);
 }
 .games_container .hours {
-    width:85px;
-    max-width:85px;
+    flex: 0 0 90px;
+    max-width: 90px;
 }
 /* --played-w is set by games.html to fit the widest date or header */
 .games_container .played {
-    flex:0 0 var(--played-w, 120px);
-    width:var(--played-w, 120px);
-    max-width:var(--played-w, 120px);
-    white-space:nowrap;
+    flex: 0 0 var(--played-w, 130px);
+    max-width: var(--played-w, 130px);
+    white-space: nowrap;
 }
 .games_container .row:not(.header) > .played {
-    justify-content:flex-end;
-    text-align:right;
+    justify-content: flex-end;
+    text-align: right;
 }
-/* --trophy-w is set by games.html to the width of the "Trophy" header */
+/* --trophy-w is set by games.html to fit the widest count or header.
+   Never wrap the count or push the torch onto a second line. */
 .games_container .achievements {
-    flex:0 0 var(--trophy-w, 90px);
-    width:var(--trophy-w, 90px);
-    max-width:var(--trophy-w, 90px);
-}
-.games_container .perfect .game {
-    color: #e0ab0d;
-}
-.games_container .perfect .cell {
-    padding: 5px 8px;
+    flex: 0 0 var(--trophy-w, 100px);
+    max-width: var(--trophy-w, 100px);
+    flex-wrap: nowrap;
+    white-space: nowrap;
 }
 .games_container .row > .cell.achievements.all {
-    color:#e0ab0d;
+    color: var(--gold);
 }
-/* Never wrap the count or push the torch onto a second line.
-   games.html widens the column to fit the widest one. */
-.games_container .achievements {
-    flex-wrap:nowrap;
-    white-space:nowrap;
+
+/* 100% games: gold title, gold edge, a faint gold wash and a torch */
+.games_container .row.perfect {
+    background-color: rgba(224, 171, 13, .05);
+    box-shadow: inset 3px 0 0 var(--gold);
+}
+.games_container .perfect .game {
+    color: var(--gold);
 }
 /* Count on the left, torch pinned to the right so they line up */
 .games_container .perfect .achievements {
-    justify-content:space-between;
+    justify-content: space-between;
 }
 .games_container .perfect .achievements:empty:after {
-    margin-left:auto;
-}
-/* Row hover: a white overlay at 0.1 that fades in over the cell's own
-   background (an inset shadow, as gradients can't be transitioned) */
-@media(hover:hover) and (min-width:901px) {
-    .games_container .row > .cell {
-        box-shadow:inset 0 0 0 9999px rgba(255,255,255,0);
-        transition:box-shadow .3s;
-    }
-    .games_container .row:not(.header):not(.space):not(.loading):hover > .cell {
-        box-shadow:inset 0 0 0 9999px rgba(255,255,255,.1);
-    }
+    margin-left: auto;
 }
 .games_container .perfect .achievements:after {
-    content:'';
-    margin-left:10px;
+    content: '';
     display: inline-block;
-    background-image: url(img/torch.png);
-    background-repeat:no-repeat;
-    background-position:center;
-    background-size:contain;
-    width:42px;
-    min-width:42px;
-    height:42px;
+    width: 30px;
+    min-width: 30px;
+    height: 30px;
+    margin-left: 10px;
+    background: url(img/torch.png) no-repeat center / contain;
 }
-.games_container .space {
-  background: transparent;
-  border: none;
-}
-.games_container .perfect .cell {
-    border:1px solid #e0ab0d;
-    border-width:1px 0 1px 1px;
-}
-.games_container .perfect .cell:nth-of-type(2),
-.games_container .perfect .cell:nth-of-type(3),
-.games_container .perfect .cell:nth-of-type(4),
-.games_container .perfect .cell:nth-of-type(5),
-.games_container .perfect .cell:nth-of-type(6) {
-    border-left:1px solid #a19d84;
-}
-.games_container .perfect .cell:last-of-type {
-    border-right:1px solid #e0ab0d;
-}
-.games_container .perfect + .perfect > .cell {
-    border-top:0;
-}
-.games_container .perfect + .row > .cell {
-    border-top:0;
+.games_container .row.space {
+    background: transparent;
+    min-height: 16px;
 }
 
-.games_container .row {
-    background-color:#252523;
-}
-.games_container .row.header {
-    background-color:#39352d;
-    font-family:'d2r', sans-serif;
-    text-transform: uppercase;
-}
-
-@media(max-width:900px) {
-    .games_container .row .cell.game {
-        background-color:#252523;
+/* Row hover: a light overlay that fades in (an inset shadow, as gradients
+   can't be transitioned) */
+@media (hover: hover) and (min-width: 901px) {
+    .games_container .row > .cell {
+        box-shadow: inset 0 0 0 9999px rgba(255, 255, 255, 0);
+        transition: box-shadow .25s;
     }
+    .games_container .row:not(.header):not(.space):not(.loading):hover > .cell {
+        box-shadow: inset 0 0 0 9999px rgba(255, 255, 255, .05);
+    }
+}
+
+/* Small screens: each game becomes a block, details underneath */
+@media (max-width: 900px) {
     .games_container .row {
         flex-wrap: wrap;
-        position: relative;
-        border: 1px solid #a19d84;
-        background-color:#080808;
+        padding: 6px 0;
     }
-    .games_container .row ~ .row {
-        border-top:0;
+    .games_container .row.header {
+        padding: 0;
     }
-    .games_container .row:nth-of-type(even) .cel:not(.game) {
-        background-color:transparent;
-    }
-    .games_container .row.space {
-        border:0;
+    .games_container .row.header > .cell:not(.game) {
+        display: none;
     }
     .games_container .row > .cell {
-        width:100%;
-        max-width:100%;
-        flex: 100%;
-        border:0;
-        border-bottom:0;
+        min-height: 0;
+        padding: 4px 16px;
     }
-    .games_container .row .cell:last-of-type {
-        border:0;
+    .games_container .row > .cell.game {
+        flex: 1 1 100%;
+        max-width: 100%;
     }
-    .games_container .row:last-of-type .cell {
-        border:0;
+    .games_container .row.header > .cell.game {
+        padding: 14px 16px;
     }
-    .games_container .row.header > .cell.note,
-    .games_container .row.header > .cell.played,
-    .games_container .row.header > .cell.hours,
-    .games_container .row.header > .cell.achievements {
-        display: none;
-        padding: 5px 8px;
+    .games_container .row:not(.header) > .cell.note,
+    .games_container .row:not(.header) > .cell.hours,
+    .games_container .row:not(.header) > .cell.achievements,
+    .games_container .row:not(.header) > .cell.played {
+        flex: 0 1 auto;
+        width: auto;
+        max-width: 100%;
+        padding-top: 0;
+        font-size: 13px;
+        white-space: normal;
     }
-    .games_container .row:not(.perfect) > .cell.achievements:empty {
-        display: none;
-    }
-    .games_container .row > .cell.note,
-    .games_container .row > .cell.hours,
-    .games_container .row > .cell.achievements,
-    .games_container .row > .cell.played {
-        color:#85806b;
-        flex:none;
-        width:auto;
-        font-size:14px;
-        background-color:transparent;
-    }
-    .games_container .row:not(.header) > .cell.achievements:before {
-        content:'Trophy';
-        margin-right:5px;
-        color:#a19d84;
-    }
-    .games_container .perfect .achievements:after {
-        width:36px;
-        min-width:36px;
-        height:36px;
+    .games_container .row:not(.header) > .cell.played {
+        justify-content: flex-start;
     }
     .games_container .row > .cell:empty {
-        padding:0;
-        min-height:0;
+        display: none;
     }
-    .games_container .row.perfect {
-        border:0;
+    /* A perfect game with no count still shows its torch */
+    .games_container .row.perfect > .cell.achievements:empty {
+        display: flex;
     }
-    .games_container .row.perfect {
-        border:1px solid #e0ab0d;
+    .games_container .row:not(.header) > .cell.achievements:not(:empty):before {
+        content: 'Trophy';
+        margin-right: 6px;
     }
-    .games_container .row.perfect + .row.perfect {
-        border-top:0;
-    }
-    .games_container .row.perfect > .cell {
-        border:0;
-    }
-    .games_container .row.perfect ~ .row:not(.perfect),
-    .games_container .row.perfect + .row:not(.perfect):not(.space) {
-        border-top:1px solid #a19d84;
+    .games_container .perfect .achievements:after {
+        width: 24px;
+        min-width: 24px;
+        height: 24px;
     }
 }
-
