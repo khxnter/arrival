@@ -372,7 +372,7 @@ main .container img:not(:last-of-type) {
 }
 /* Row hover: a white overlay at 0.1 that fades in over the cell's own
    background (an inset shadow, as gradients can't be transitioned) */
-@media(hover:hover) {
+@media(hover:hover) and (min-width:901px) {
     .games_container .row > .cell {
         box-shadow:inset 0 0 0 9999px rgba(255,255,255,0);
         transition:box-shadow .3s;
