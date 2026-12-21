@@ -163,7 +163,7 @@ body_class: games
         g.hours ? g.hours + "h" : "",
         g.achievements,
         notes.join(" / "),
-        [g.month, g.year].filter(Boolean).join(" ")
+        g.played
       );
 
       if (hasAllAchievements(g.achievements)) {
@@ -259,7 +259,7 @@ body_class: games
       };
 
       // Check for required columns.
-      ["game", "platform", "year"].forEach(function (name) {
+      ["game", "platform"].forEach(function (name) {
         if (col(name) === -1) {
           throw new Error('Missing "' + name + '" column in Google Sheets');
         }
@@ -280,8 +280,7 @@ body_class: games
         var platform = value("platform");
 
         (byPlatform[platform] = byPlatform[platform] || []).push({
-          year: value("year"),
-          month: value("month"),
+          played: value("last played"),
           game: game,
           notes: value("notes"),
           hours: value("hours"),
