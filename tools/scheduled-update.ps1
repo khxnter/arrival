@@ -1,4 +1,4 @@
-# Run by the "Arrival - Update Gaming Youtube Data" scheduled task.
+# Run by the "Arrival - Update Gaming YouTube Data" scheduled task.
 # Rescans the clip folders, and commits + pushes the page only if the numbers changed.
 # Log: %LOCALAPPDATA%\ArrivalGH\gaming-youtube-data.log
 
@@ -37,7 +37,7 @@ try {
         exit 0
     }
 
-    Invoke-Git commit -q -m "update Gaming Youtube Data (scheduled)" -- $page | Out-Null
+    Invoke-Git commit -q -m "update Gaming YouTube Data (scheduled)" -- $page | Out-Null
     try {
         Invoke-Git push -q origin main | Out-Null
     } catch {

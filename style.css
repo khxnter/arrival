@@ -520,7 +520,7 @@ footer a:hover {
     border-radius: 6px;
 }
 
-/* Data tables (Gaming Youtube Data) */
+/* Data tables (Gaming YouTube Data) */
 table.data {
     width: 100%;
     border-collapse: separate;
@@ -595,7 +595,7 @@ body.wide .show-mobile {
     display: none;
 }
 
-/* Gaming Youtube Data on small screens: smaller text so all four columns fit */
+/* Gaming YouTube Data on small screens: smaller text so all four columns fit */
 @media (max-width: 900px) {
     body.wide h3 {
         font-size: 22px;

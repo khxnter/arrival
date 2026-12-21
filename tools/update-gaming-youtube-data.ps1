@@ -58,13 +58,13 @@ $total = @"
 $top = @"
 ---
 layout: default
-title: ARRIVAL | Gaming Youtube Data
+title: ARRIVAL | Gaming YouTube Data
 body_class: wide
 ---
 
 <div class="title-row">
     <h3>
-        Gaming Youtube Data
+        Gaming YouTube Data
     </h3>
     <p class="updated">
         Last updated: $((Get-Date).ToString('d MMM yyyy, HH:mm', $inv))
