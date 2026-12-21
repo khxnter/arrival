@@ -86,14 +86,14 @@ body.games main > .container {
 .games_container .note {
     flex: 0 0 300px;
     max-width: 300px;
-    color: var(--muted);
+    color: #aaa58e;
     font-size: 15px;
 }
 .games_container .hours,
 .games_container .played,
 .games_container .achievements {
     font-size: 15px;
-    color: var(--muted);
+    color: #aaa58e;
 }
 .games_container .hours {
     flex: 0 0 90px;
