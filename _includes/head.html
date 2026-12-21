@@ -2,7 +2,8 @@
   <meta charset="UTF-8">
   <title>{{ page.title | default: "ARRIVAL" }}</title>
 
-  <link rel="stylesheet" href="{{ site.baseurl }}/style.css">
+  <!-- ?v= changes on every site build so browsers don't use an old cached stylesheet -->
+  <link rel="stylesheet" href="{{ site.baseurl }}/style.css?v={{ site.time | date: '%s' }}">
 
   <link rel="icon" type="image/png" href="{{ site.baseurl }}/img/fav.png">
   <link rel="apple-touch-icon" sizes="72x72" href="{{ site.baseurl }}/img/favip.png" />
