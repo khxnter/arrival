@@ -367,6 +367,26 @@ main .container img:not(:last-of-type) {
     min-width:42px;
     height:42px;
 }
+.games_container .row > .cell.achievements.all {
+    color:#e0ab0d;
+    font-variation-settings: "wght" 700;
+}
+.games_container .perfect .achievements {
+    flex-wrap:wrap;
+    white-space:nowrap;
+}
+.games_container .perfect .achievements:not(:empty):after {
+    content:'';
+    margin-left:5px;
+    display: inline-block;
+    background-image: url(img/torch.png);
+    background-repeat:no-repeat;
+    background-position:center;
+    background-size:contain;
+    width:24px;
+    min-width:24px;
+    height:24px;
+}
 .games_container .space {
   background: transparent;
   border: none;
@@ -611,6 +631,11 @@ body.games header {
         content:'Trophy';
         margin-right:5px;
         color:#a19d84;
+    }
+    .games_container .perfect .achievements:not(:empty):after {
+        width:18px;
+        min-width:18px;
+        height:18px;
     }
     .games_container .row > .cell:empty {
         padding:0;

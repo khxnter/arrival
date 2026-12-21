@@ -139,6 +139,13 @@ body_class: games
     ].indexOf(v) !== -1;
   }
 
+  // True for values like "10 of 10" or "10/10".
+  function hasAllAchievements(value) {
+    var m = String(value || "").match(/^\s*(\d+)\s*(?:of|\/)\s*(\d+)\s*$/i);
+
+    return !!m && Number(m[2]) > 0 && Number(m[1]) >= Number(m[2]);
+  }
+
   function render(container, games) {
     var header = container.querySelector(".row.header");
 
@@ -166,17 +173,21 @@ body_class: games
       if (g.notes) notes.push(g.notes);
 
       // Apply the "perfect" class to completed games.
-      container.appendChild(
-        makeRow(
-          g.complete ? "perfect" : "",
-          newYear ? g.year : "",
-          g.game,
-          g.month,
-          g.hours ? g.hours + "h" : "",
-          g.achievements,
-          notes.join(" / ")
-        )
+      var row = makeRow(
+        g.complete ? "perfect" : "",
+        newYear ? g.year : "",
+        g.game,
+        g.month,
+        g.hours ? g.hours + "h" : "",
+        g.achievements,
+        notes.join(" / ")
       );
+
+      if (hasAllAchievements(g.achievements)) {
+        row.querySelector(".achievements").classList.add("all");
+      }
+
+      container.appendChild(row);
 
       lastYear = g.year;
     });
