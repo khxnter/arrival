@@ -139,9 +139,9 @@ body.games main > .container {
 .games_container .perfect .achievements:after {
     content: '';
     display: inline-block;
-    width: 30px;
-    min-width: 30px;
-    height: 30px;
+    width: 36px;
+    min-width: 36px;
+    height: 36px;
     margin-left: 10px;
     background: url(img/torch.png) no-repeat center / contain;
 }
@@ -211,8 +211,8 @@ body.games main > .container {
         margin-right: 6px;
     }
     .games_container .perfect .achievements:after {
-        width: 24px;
-        min-width: 24px;
-        height: 24px;
+        width: 28px;
+        min-width: 28px;
+        height: 28px;
     }
 }
