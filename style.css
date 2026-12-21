@@ -203,6 +203,11 @@ body:not(.home) main > .container {
     background: linear-gradient(180deg, var(--surface), rgba(39, 38, 74, .55));
     border: 1px solid var(--line);
     border-radius: var(--radius);
+    transition: border-color .3s, box-shadow .3s;
+}
+.home .main > div:hover {
+    border-color: var(--line-strong);
+    box-shadow: 0 18px 40px -20px rgba(0, 0, 0, .6);
 }
 .home .main h3 {
     margin: 0 0 14px;
