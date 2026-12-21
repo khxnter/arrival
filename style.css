@@ -357,7 +357,6 @@ main .container img:not(:last-of-type) {
 }
 .games_container .row > .cell.achievements.all {
     color:#e0ab0d;
-    font-variation-settings: "wght" 700;
 }
 /* Never wrap the count or push the torch onto a second line.
    games.html widens the column to fit the widest one. */
