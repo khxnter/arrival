@@ -89,10 +89,6 @@ header h1 a {
 header img {
     height: 60px;
     display: block;
-    transition: transform .4s;
-}
-header h1 a:hover img {
-    transform: rotate(-8deg) scale(1.05);
 }
 
 /* Type */
