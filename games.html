@@ -193,29 +193,52 @@ body_class: games
     });
   }
 
-  // Make the Trophy column exactly as wide as its header word.
+  // Width a Trophy cell needs to fit its text (and torch) on one line.
+  function trophyCellWidth(cell) {
+    var range = document.createRange();
+    range.selectNodeContents(cell);
+
+    var width = range.getBoundingClientRect().width;
+    var style = getComputedStyle(cell);
+    var after = getComputedStyle(cell, "::after");
+
+    if (after.content && after.content !== "none") {
+      width += parseFloat(after.width) + parseFloat(after.marginLeft);
+    }
+
+    return width +
+      parseFloat(style.paddingLeft) +
+      parseFloat(style.paddingRight) +
+      parseFloat(style.borderLeftWidth);
+  }
+
+  // Make the Trophy column, in both tables, only as wide as the
+  // widest of its header and its count + torch cells.
   function sizeTrophyColumn() {
-    Object.keys(CONTAINERS).forEach(function (platform) {
-      var container = document.getElementById(CONTAINERS[platform]);
-      var cell = container && container.querySelector(".header .achievements");
+    var containers = Object.keys(CONTAINERS)
+      .map(function (platform) {
+        return document.getElementById(CONTAINERS[platform]);
+      })
+      .filter(Boolean);
 
-      if (!cell) return;
+    var header = containers.length &&
+      containers[0].querySelector(".header .achievements");
 
-      var range = document.createRange();
-      range.selectNodeContents(cell);
+    // The header is hidden on mobile, where this column isn't used.
+    if (!header || !header.offsetWidth) return;
 
-      var text = range.getBoundingClientRect().width;
+    var widest = 0;
 
-      // Header is hidden on mobile, where the column isn't used.
-      if (!text) return;
+    containers.forEach(function (container) {
+      var cells = container.querySelectorAll(".achievements");
 
-      var style = getComputedStyle(cell);
-      var width = text +
-        parseFloat(style.paddingLeft) +
-        parseFloat(style.paddingRight) +
-        parseFloat(style.borderLeftWidth);
+      Array.prototype.forEach.call(cells, function (cell) {
+        widest = Math.max(widest, trophyCellWidth(cell));
+      });
+    });
 
-      container.style.setProperty("--trophy-w", Math.ceil(width) + "px");
+    containers.forEach(function (container) {
+      container.style.setProperty("--trophy-w", Math.ceil(widest) + "px");
     });
   }
 
@@ -292,6 +315,8 @@ body_class: games
           render(container, byPlatform[platform] || []);
         }
       });
+
+      sizeTrophyColumn();
     })
     .catch(function (err) {
       console.warn("Games sheet not loaded:", err);
