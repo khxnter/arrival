@@ -590,6 +590,11 @@ body.wide main > .container {
     max-width: none;
 }
 
+/* Text swapped between desktop and mobile on wide pages */
+body.wide .show-mobile {
+    display: none;
+}
+
 /* Gaming Youtube Data on small screens: smaller text so all four columns fit */
 @media (max-width: 900px) {
     body.wide h3 {
@@ -610,7 +615,10 @@ body.wide main > .container {
     table.data th button:after {
         margin-left: 4px;
     }
-    table.data .hide-mobile {
+    body.wide .hide-mobile {
         display: none;
+    }
+    body.wide .show-mobile {
+        display: inline;
     }
 }
