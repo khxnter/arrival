@@ -323,14 +323,6 @@ main .container img:not(:last-of-type) {
 .games_container .row .cell:last-of-type {
     border-right:1px solid #a19d84;
 }
-.games_container .year {
-    width:100px;
-    max-width:100px;
-    flex: 0 0 100px; /* fixed width for year column */
-    justify-items: center;
-    text-align: center;
-    justify-content: center;
-}
 .games_container .note {
     width:300px;
     max-width:300px;
@@ -339,9 +331,13 @@ main .container img:not(:last-of-type) {
     width:85px;
     max-width:85px;
 }
-.games_container .month {
-    width:90px;
-    max-width:90px;
+.games_container .played {
+    width:120px;
+    max-width:120px;
+    text-align:center;
+}
+.games_container .row:not(.header) > .played {
+    white-space:nowrap;
 }
 /* --trophy-w is set by games.html to the width of the "Trophy" header */
 .games_container .achievements {
@@ -595,27 +591,20 @@ body.games header {
     .games_container .row:last-of-type .cell {
         border:0;
     }
-    .games_container .row.header > .cell.year,
     .games_container .row.header > .cell.note,
-    .games_container .row.header > .cell.month,
+    .games_container .row.header > .cell.played,
     .games_container .row.header > .cell.hours,
     .games_container .row.header > .cell.achievements {
         display: none;
         padding: 5px 8px;
     }
-    .games_container .row > .cell.year:empty,
     .games_container .row:not(.perfect) > .cell.achievements:empty {
         display: none;
-    }
-    .games_container .row > .cell.year:not(:empty) {
-        font-weight:bold;
-        background-color:#39352d;
-        justify-content: center;
     }
     .games_container .row > .cell.note,
     .games_container .row > .cell.hours,
     .games_container .row > .cell.achievements,
-    .games_container .row > .cell.month {
+    .games_container .row > .cell.played {
         color:#85806b;
         flex:none;
         width:auto;

@@ -9,39 +9,35 @@ body_class: games
 
 <div class="games_container" id="pc-games">
   <div class="row header">
-    <div class="cell year">Year</div>
     <div class="cell game">PC Games</div>
-    <div class="cell month">Month</div>
     <div class="cell hours">Hours</div>
     <div class="cell achievements">Trophy</div>
     <div class="cell note">Notes</div>
+    <div class="cell played">Last Played</div>
   </div>
   <div class="row loading">
-    <div class="cell year"></div>
     <div class="cell game">Loading...</div>
-    <div class="cell month"></div>
     <div class="cell hours"></div>
     <div class="cell achievements"></div>
     <div class="cell note"></div>
+    <div class="cell played"></div>
   </div>
 </div>
 
 <div class="games_container" id="xbox-games">
   <div class="row header">
-    <div class="cell year">Year</div>
     <div class="cell game">XBOX Games</div>
-    <div class="cell month">Month</div>
     <div class="cell hours">Hours</div>
     <div class="cell achievements">Trophy</div>
     <div class="cell note">Notes</div>
+    <div class="cell played">Last Played</div>
   </div>
   <div class="row loading">
-    <div class="cell year"></div>
     <div class="cell game">Loading...</div>
-    <div class="cell month"></div>
     <div class="cell hours"></div>
     <div class="cell achievements"></div>
     <div class="cell note"></div>
+    <div class="cell played"></div>
   </div>
 </div>
 
@@ -111,15 +107,14 @@ body_class: games
     return d;
   }
 
-  function makeRow(cls, year, game, month, hours, achievements, note) {
+  function makeRow(cls, game, hours, achievements, note, played) {
     var r = el("div", cls ? "row " + cls : "row");
 
-    r.appendChild(el("div", "cell year", year));
     r.appendChild(el("div", "cell game", game));
-    r.appendChild(el("div", "cell month", month));
     r.appendChild(el("div", "cell hours", hours));
     r.appendChild(el("div", "cell achievements", achievements));
     r.appendChild(el("div", "cell note", note));
+    r.appendChild(el("div", "cell played", played));
 
     return r;
   }
@@ -155,18 +150,7 @@ body_class: games
       container.appendChild(header);
     }
 
-    var lastYear = null;
-
     games.forEach(function (g) {
-      var newYear = g.year !== lastYear;
-
-      if (newYear && lastYear !== null) {
-        container.appendChild(
-          makeRow("space", "", "", "", "", "", "")
-        );
-      }
-
-      
       var notes = [];
 
       if (g.complete) notes.push("100%");
@@ -175,12 +159,11 @@ body_class: games
       // Apply the "perfect" class to completed games.
       var row = makeRow(
         g.complete ? "perfect" : "",
-        newYear ? g.year : "",
         g.game,
-        g.month,
         g.hours ? g.hours + "h" : "",
         g.achievements,
-        notes.join(" / ")
+        notes.join(" / "),
+        [g.month, g.year].filter(Boolean).join(" ")
       );
 
       if (hasAllAchievements(g.achievements)) {
@@ -188,8 +171,6 @@ body_class: games
       }
 
       container.appendChild(row);
-
-      lastYear = g.year;
     });
   }
 
