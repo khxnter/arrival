@@ -343,6 +343,10 @@ main .container img:not(:last-of-type) {
     width:90px;
     max-width:90px;
 }
+.games_container .achievements {
+    width:150px;
+    max-width:150px;
+}
 .games_container .perfect .game {
     color: #e0ab0d;
 }
@@ -372,7 +376,8 @@ main .container img:not(:last-of-type) {
 .games_container .perfect .cell:nth-of-type(2),
 .games_container .perfect .cell:nth-of-type(3),
 .games_container .perfect .cell:nth-of-type(4),
-.games_container .perfect .cell:nth-of-type(5) {
+.games_container .perfect .cell:nth-of-type(5),
+.games_container .perfect .cell:nth-of-type(6) {
     border-left:1px solid #a19d84;
 }
 .games_container .perfect .cell:last-of-type {
@@ -569,11 +574,13 @@ body.games header {
     .games_container .row.header > .cell.year,
     .games_container .row.header > .cell.note,
     .games_container .row.header > .cell.month,
-    .games_container .row.header > .cell.hours {
+    .games_container .row.header > .cell.hours,
+    .games_container .row.header > .cell.achievements {
         display: none;
         padding: 5px 8px;
     }
-    .games_container .row > .cell.year:empty {
+    .games_container .row > .cell.year:empty,
+    .games_container .row > .cell.achievements:empty {
         display: none;
     }
     .games_container .row > .cell.year:not(:empty) {
@@ -590,12 +597,18 @@ body.games header {
     }
     .games_container .row > .cell.note,
     .games_container .row > .cell.hours,
+    .games_container .row > .cell.achievements,
     .games_container .row > .cell.month {
         color:#85806b;
         flex:none;
         width:auto;
         font-size:14px;
         background-color:transparent;
+    }
+    .games_container .row:not(.header) > .cell.achievements:before {
+        content:'Achievements';
+        margin-right:5px;
+        color:#a19d84;
     }
     .games_container .row > .cell:empty {
         padding:0;
