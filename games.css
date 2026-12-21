@@ -121,10 +121,9 @@ body.games main > .container {
     color: var(--gold);
 }
 
-/* 100% games: gold title, gold edge, a faint gold wash and a torch */
+/* 100% games: gold title, a faint gold wash and a torch */
 .games_container .row.perfect {
     background-color: rgba(224, 171, 13, .05);
-    box-shadow: inset 3px 0 0 var(--gold);
 }
 .games_container .perfect .game {
     color: var(--gold);
