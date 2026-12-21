@@ -331,12 +331,11 @@ main .container img:not(:last-of-type) {
     width:85px;
     max-width:85px;
 }
+/* --played-w is set by games.html to fit the widest date or header */
 .games_container .played {
-    width:120px;
-    max-width:120px;
-    text-align:center;
-}
-.games_container .row:not(.header) > .played {
+    flex:0 0 var(--played-w, 120px);
+    width:var(--played-w, 120px);
+    max-width:var(--played-w, 120px);
     white-space:nowrap;
 }
 /* --trophy-w is set by games.html to the width of the "Trophy" header */
