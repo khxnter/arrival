@@ -623,9 +623,20 @@ body.wide .show-mobile {
     }
 }
 
-/* "Last updated" line under a page title */
-.container p.updated {
-    margin: -6px 0 6px;
+/* Page title with "Last updated" on the right */
+.container .title-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    column-gap: 20px;
+    margin-bottom: 22px;
+}
+.container .title-row h3 {
+    margin: 0;
+}
+.container .title-row p.updated {
+    margin: 0;
     font-size: 14px;
     color: var(--muted);
 }
