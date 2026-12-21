@@ -589,3 +589,25 @@ table.data th[aria-sort="descending"] button:after {
 body.wide main > .container {
     max-width: none;
 }
+
+/* Gaming Youtube Data on small screens: smaller text so all four columns fit */
+@media (max-width: 900px) {
+    body.wide h3 {
+        font-size: 22px;
+    }
+    body.wide main p {
+        font-size: 14px;
+        letter-spacing: .5px;
+    }
+    table.data {
+        font-size: 12px;
+        letter-spacing: .3px;
+    }
+    table.data th,
+    table.data td {
+        padding: 8px 8px;
+    }
+    table.data th button:after {
+        margin-left: 4px;
+    }
+}
