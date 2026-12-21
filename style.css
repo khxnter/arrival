@@ -622,3 +622,10 @@ body.wide .show-mobile {
         display: inline;
     }
 }
+
+/* "Last updated" line under a page title */
+.container p.updated {
+    margin: -6px 0 6px;
+    font-size: 14px;
+    color: var(--muted);
+}

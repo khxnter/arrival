@@ -66,8 +66,12 @@ body_class: wide
     Gaming Youtube Data
 </h3>
 
+<p class="updated">
+    Last updated: $((Get-Date).ToString('d MMM yyyy, HH:mm', $inv))
+</p>
+
 <p>
-    Folders in $Root, scanned $(Format-Day (Get-Date)). File counts include subfolders. <span class="hide-mobile">Last Modified</span><span class="show-mobile">Date</span> is when the newest file was saved in the folder. Click a column heading to sort, click again to flip. Sizes are as Windows shows them (1 GB = 1024 MB).
+    Folders in $Root. File counts include subfolders. <span class="hide-mobile">Last Modified</span><span class="show-mobile">Date</span> is when the newest file was saved in the folder. Click a column heading to sort, click again to flip. Sizes are as Windows shows them (1 GB = 1024 MB).
 </p>
 
 <table class="data">

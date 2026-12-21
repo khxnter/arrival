@@ -29,8 +29,8 @@ try {
 
     $summary = & (Join-Path $PSScriptRoot 'update-gaming-youtube-data.ps1') 6>&1 | Select-Object -Last 1
 
-    # Ignore a change to the "scanned" date alone
-    & git -C $repo diff --quiet -I 'scanned ' -- $page
+    # Ignore a change to the "Last updated" time alone
+    & git -C $repo diff --quiet -I 'Last updated: ' -- $page
     if ($LASTEXITCODE -eq 0) {
         Invoke-Git checkout -- $page | Out-Null
         Write-Log "No change. ($summary)"
