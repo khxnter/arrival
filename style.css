@@ -610,4 +610,7 @@ body.wide main > .container {
     table.data th button:after {
         margin-left: 4px;
     }
+    table.data .hide-mobile {
+        display: none;
+    }
 }
