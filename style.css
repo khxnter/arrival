@@ -548,7 +548,7 @@ table.data thead th {
 table.data tbody tr:nth-child(even) {
     background-color: rgba(255, 255, 255, .025);
 }
-table.data tfoot td {
+table.data tr.total td {
     background-color: var(--surface-2);
     font-weight: 600;
     color: var(--accent);
@@ -583,4 +583,9 @@ table.data th[aria-sort="descending"] button:after {
     content: '\2193';
     opacity: 1;
     color: var(--accent);
+}
+
+/* Wide pages: use the full site width instead of the 800px column */
+body.wide main > .container {
+    max-width: none;
 }
