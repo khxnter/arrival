@@ -364,6 +364,18 @@ main .container img:not(:last-of-type) {
     flex-wrap:nowrap;
     white-space:nowrap;
 }
+/* Count on the left, torch pinned to the right so they line up */
+.games_container .perfect .achievements {
+    justify-content:space-between;
+}
+.games_container .perfect .achievements:empty:after {
+    margin-left:auto;
+}
+@media(hover:hover) {
+    .games_container .row:not(.header):not(.space):not(.loading):hover > .cell {
+        background-image:linear-gradient(rgba(255,255,255,.1), rgba(255,255,255,.1));
+    }
+}
 .games_container .perfect .achievements:after {
     content:'';
     margin-left:10px;

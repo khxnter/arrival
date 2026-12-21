@@ -203,7 +203,10 @@ body_class: games
     var after = getComputedStyle(cell, "::after");
 
     if (after.content && after.content !== "none") {
-      width += parseFloat(after.width) + parseFloat(after.marginLeft);
+      // A lone torch is pushed right with an auto margin, so its
+      // margin isn't real spacing and is left out.
+      width += parseFloat(after.width) +
+        (cell.textContent ? parseFloat(after.marginLeft) : 0);
     }
 
     return width +
