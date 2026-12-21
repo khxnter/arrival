@@ -371,9 +371,15 @@ main .container img:not(:last-of-type) {
 .games_container .perfect .achievements:empty:after {
     margin-left:auto;
 }
+/* Row hover: a white overlay at 0.1 that fades in over the cell's own
+   background (an inset shadow, as gradients can't be transitioned) */
 @media(hover:hover) {
+    .games_container .row > .cell {
+        box-shadow:inset 0 0 0 9999px rgba(255,255,255,0);
+        transition:box-shadow .3s;
+    }
     .games_container .row:not(.header):not(.space):not(.loading):hover > .cell {
-        background-image:linear-gradient(rgba(255,255,255,.1), rgba(255,255,255,.1));
+        box-shadow:inset 0 0 0 9999px rgba(255,255,255,.1);
     }
 }
 .games_container .perfect .achievements:after {
