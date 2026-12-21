@@ -13,7 +13,7 @@ body_class: games
     <div class="cell game">PC Games</div>
     <div class="cell month">Month</div>
     <div class="cell hours">Hours</div>
-    <div class="cell achievements">Achievements</div>
+    <div class="cell achievements">Trophy</div>
     <div class="cell note">Notes</div>
   </div>
   <div class="row loading">
@@ -32,7 +32,7 @@ body_class: games
     <div class="cell game">XBOX Games</div>
     <div class="cell month">Month</div>
     <div class="cell hours">Hours</div>
-    <div class="cell achievements">Achievements</div>
+    <div class="cell achievements">Trophy</div>
     <div class="cell note">Notes</div>
   </div>
   <div class="row loading">
@@ -181,6 +181,40 @@ body_class: games
       lastYear = g.year;
     });
   }
+
+  // Make the Trophy column exactly as wide as its header word.
+  function sizeTrophyColumn() {
+    Object.keys(CONTAINERS).forEach(function (platform) {
+      var container = document.getElementById(CONTAINERS[platform]);
+      var cell = container && container.querySelector(".header .achievements");
+
+      if (!cell) return;
+
+      var range = document.createRange();
+      range.selectNodeContents(cell);
+
+      var text = range.getBoundingClientRect().width;
+
+      // Header is hidden on mobile, where the column isn't used.
+      if (!text) return;
+
+      var style = getComputedStyle(cell);
+      var width = text +
+        parseFloat(style.paddingLeft) +
+        parseFloat(style.paddingRight) +
+        parseFloat(style.borderLeftWidth);
+
+      container.style.setProperty("--trophy-w", Math.ceil(width) + "px");
+    });
+  }
+
+  sizeTrophyColumn();
+
+  if (document.fonts && document.fonts.ready) {
+    document.fonts.ready.then(sizeTrophyColumn);
+  }
+
+  window.addEventListener("resize", sizeTrophyColumn);
 
   fetch(CSV_URL + "&t=" + Date.now())
     .then(function (r) {

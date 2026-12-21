@@ -343,9 +343,11 @@ main .container img:not(:last-of-type) {
     width:90px;
     max-width:90px;
 }
+/* --trophy-w is set by games.html to the width of the "Trophy" header */
 .games_container .achievements {
-    width:150px;
-    max-width:150px;
+    flex:0 0 var(--trophy-w, 90px);
+    width:var(--trophy-w, 90px);
+    max-width:var(--trophy-w, 90px);
 }
 .games_container .perfect .game {
     color: #e0ab0d;
@@ -606,7 +608,7 @@ body.games header {
         background-color:transparent;
     }
     .games_container .row:not(.header) > .cell.achievements:before {
-        content:'Achievements';
+        content:'Trophy';
         margin-right:5px;
         color:#a19d84;
     }
